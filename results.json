@@ -1,0 +1,109 @@
+{
+  "schemes": [
+    {
+      "scheme": "Lamport",
+      "keygen_s": 0.00826210000377614,
+      "sign_s": 5.670750033459626e-05,
+      "verify_s": 0.0005707724998501362,
+      "sig_bytes": 8192,
+      "pk_bytes": 16384,
+      "correct": true,
+      "hashes_keygen": 512,
+      "hashes_sign": 1.0,
+      "hashes_verify": 257.0,
+      "blocks_sign": 2.0
+    },
+    {
+      "scheme": "W-OTS(w=1)",
+      "keygen_s": 0.004121699996176176,
+      "sign_s": 0.00044149249988549854,
+      "verify_s": 0.00047655250018578953,
+      "sig_bytes": 8480,
+      "pk_bytes": 8480,
+      "correct": true,
+      "hashes_keygen": 265,
+      "hashes_sign": 131.35,
+      "hashes_verify": 135.65,
+      "blocks_sign": 132.35
+    },
+    {
+      "scheme": "W-OTS(w=2)",
+      "keygen_s": 0.0025667000008979812,
+      "sign_s": 0.0004969975001586135,
+      "verify_s": 0.0004671824997785734,
+      "sig_bytes": 4256,
+      "pk_bytes": 4256,
+      "correct": true,
+      "hashes_keygen": 399,
+      "hashes_sign": 204.1,
+      "hashes_verify": 196.9,
+      "blocks_sign": 205.1
+    },
+    {
+      "scheme": "W-OTS(w=4)",
+      "keygen_s": 0.0026704000047175214,
+      "sign_s": 0.0009496399998170091,
+      "verify_s": 0.0011521424999955342,
+      "sig_bytes": 2144,
+      "pk_bytes": 2144,
+      "correct": true,
+      "hashes_keygen": 1005,
+      "hashes_sign": 493.75,
+      "hashes_verify": 513.25,
+      "blocks_sign": 494.75
+    },
+    {
+      "scheme": "W-OTS(w=8)",
+      "keygen_s": 0.014981499989517033,
+      "sign_s": 0.007057324999914271,
+      "verify_s": 0.0070788249999168325,
+      "sig_bytes": 1088,
+      "pk_bytes": 1088,
+      "correct": true,
+      "hashes_keygen": 8670,
+      "hashes_sign": 4221.25,
+      "hashes_verify": 4450.75,
+      "blocks_sign": 4222.25
+    }
+  ],
+  "energy_by_profile": {
+    "LoRa (long range, costly radio)": {
+      "W-OTS(w=1)": 12720220.746249942,
+      "W-OTS(w=2)": 6384248.498750079,
+      "W-OTS(w=4)": 3216474.8199999086,
+      "W-OTS(w=8)": 1635528.6624999573
+    },
+    "BLE (short range)": {
+      "W-OTS(w=1)": 1017820.7462499428,
+      "W-OTS(w=2)": 510968.4987500793,
+      "W-OTS(w=4)": 257754.8199999085,
+      "W-OTS(w=8)": 134088.66249995714
+    },
+    "Wired / cheap link": {
+      "W-OTS(w=1)": 17180.74624994275,
+      "W-OTS(w=2)": 8760.498750079307,
+      "W-OTS(w=4)": 4762.8199999085045,
+      "W-OTS(w=8)": 5704.662499957136
+    }
+  },
+  "crossover_ratios": {
+    "w1->w2": 0.013140388322233661,
+    "w2->w4": 0.2143193653685585,
+    "w4->w8": 5.783792613728468
+  },
+  "crossover_ratios_hashes": {
+    "w1->w2": 0.017223011363636364,
+    "w2->w4": 0.13714488636363636,
+    "w4->w8": 3.5298295454545454
+  },
+  "crossover_ratios_blocks": {
+    "w1->w2": 0.017223011363636364,
+    "w2->w4": 0.13714488636363636,
+    "w4->w8": 3.5298295454545454
+  },
+  "merkle": {
+    "keygen_s": 0.1626453000062611,
+    "sig_bytes": 4484,
+    "valid": true
+  }
+}
