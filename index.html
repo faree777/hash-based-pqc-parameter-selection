@@ -4,21 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Two Dials That Disagree · Research Projects</title>
-<meta name="description" content="Research project: Two Dials That Disagree">
-<link rel="stylesheet" href="../assets/style.css">
+<meta name="description" content="Two Dials That Disagree">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/demo.css">
 </head>
 <body style="--accent:var(--ink-c)">
 <div class="topbar"><div class="topbar-inner">
   <a class="back" href="../">← All projects</a>
   <nav></nav>
 </div></div>
+
 <div class="container hero">
-  <p class="kicker">Project 09</p>
   <h1>Two Dials That Disagree</h1>
   
-  
   <div class="downloads"><a class="dl-btn" href="report.pdf">Full report (PDF)</a><a class="dl-btn" href="architecture.pdf">Architecture diagram (PDF)</a><a class="dl-btn" href="README.md">Raw README (Markdown)</a></div>
-</div><div class="container content"><p><em>Winternitz parameter selection for signature size and for the blast radius of state failure.</em></p>
+</div>
+
+<div class="container">
+  <div id="demo"><div class="boot"><span class="dot"></span><span>Starting
+    Python in your browser &hellip;</span></div></div>
+  <p class="demo-note">Everything above runs locally in this tab, on the
+    project's own <code>experiment.py</code> &mdash; no server, and nothing
+    precomputed. The first visit downloads a Python runtime, so give it a
+    moment.</p>
+
+  <details class="more">
+    <summary>Full write-up, result figures and method</summary>
+    <div class="container content"><p><em>Winternitz parameter selection for signature size and for the blast radius of state failure.</em></p>
 <p>Hash-based signatures are one-time by construction: a W-OTS key signs once, and a state failure that reuses it leaks chain material. The Winternitz parameter <code>w</code> is chosen for signature size and speed. This asks what it does to the damage when state management fails, and the two criteria point opposite ways.</p>
 <p><img src="architecture.png" alt="Architecture diagram" loading="lazy"></p>
 <h3 id="the-question">The question</h3>
@@ -41,8 +53,23 @@ python experiment_analytic.py     # closed-form model and its validation</code><
 <div class="table-wrap"><table><thead><tr><th>script</th><th>runtime</th><th>outputs</th></tr></thead><tbody><tr><td><code>experiment.py</code></td><td>~60 s</td><td><code>results.json</code>, <code>figure_pqc.png</code></td></tr><tr><td><code>experiment_statereuse.py</code></td><td>~2 min</td><td><code>results_statereuse.json</code>, <code>figure_statereuse.png</code></td></tr><tr><td><code>experiment_analytic.py</code></td><td>~3 min</td><td><code>results_analytic.json</code>, <code>figure_analytic.png</code></td></tr></tbody></table></div>
 <p>CPU only, no download. Pure <code>hashlib</code>, no cryptographic library.</p>
 <h3 id="full-write-up">Full write-up</h3>
-<p>The complete report, with the derivation of the model, the exact conditional computation and the size-versus-exposure selection rule, is in <strong><a href="report.pdf">report.pdf</a></strong>. The architecture diagram is also available as <a href="architecture.pdf">architecture.pdf</a>. The report’s closing section states the limitations of every result in full.</p><h2 id="result-figures">Result figures</h2><p>Plots produced by the experiment scripts in this folder, referenced from the full report.</p><div class="figs"><figure class="fig-card"><img src="figure_analytic.png" alt="Analytic" loading="lazy"><figcaption>Analytic</figcaption></figure><figure class="fig-card"><img src="figure_pqc.png" alt="Pqc" loading="lazy"><figcaption>Pqc</figcaption></figure><figure class="fig-card"><img src="figure_statereuse.png" alt="Statereuse" loading="lazy"><figcaption>Statereuse</figcaption></figure></div></div><footer><div class="container">
+<p>The complete report, with the derivation of the model, the exact conditional computation and the size-versus-exposure selection rule, is in <strong><a href="report.pdf">report.pdf</a></strong>. The architecture diagram is also available as <a href="architecture.pdf">architecture.pdf</a>. The report’s closing section states the limitations of every result in full.</p><h2 id="result-figures">Result figures</h2><p>Plots produced by the experiment scripts in this folder, referenced from the full report.</p><div class="figs"><figure class="fig-card"><img src="figure_analytic.png" alt="Analytic" loading="lazy"><figcaption>Analytic</figcaption></figure><figure class="fig-card"><img src="figure_pqc.png" alt="Pqc" loading="lazy"><figcaption>Pqc</figcaption></figure><figure class="fig-card"><img src="figure_statereuse.png" alt="Statereuse" loading="lazy"><figcaption>Statereuse</figcaption></figure></div></div>
+  </details>
+</div>
+
+<footer><div class="container">
   Nine research projects &middot; built as static pages from each project's README.
 </div></footer>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.28.0/full/pyodide.js"></script>
+<script src="assets/demo.js"></script>
+<script>
+  startDemo({
+    target: "demo",
+    packages: ["numpy", "matplotlib"],
+    files: ["demo_kit.py", "demo_core.py", "experiment.py"],
+    binaries: []
+  });
+</script>
 </body>
 </html>
